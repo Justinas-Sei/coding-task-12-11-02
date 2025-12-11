@@ -70,6 +70,11 @@ public class OrderRepository
     public async Task<Order> GetOrder(Guid id)
     {
         return await context.Orders.FindAsync(id);
+    }  
+    
+    public async Task<Order> GetOrderByPaymentId(string paymentId)
+    {
+        return await context.Orders.FirstOrDefaultAsync(p => p.PaymentId == paymentId);
     }
 
     public async Task<Order> AddOrder(Order order)

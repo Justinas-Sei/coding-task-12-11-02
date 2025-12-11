@@ -1,10 +1,6 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using AtlantisMarketplace.Domain.Models;
-using AtlantisMarketplace.Domain.Repositories;
-using AtlantisMarketplace.Domain.Services;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 namespace AtlantisMarketplace.Api.Services;

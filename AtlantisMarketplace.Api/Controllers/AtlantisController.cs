@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using AtlantisMarketplace.Domain.Models;
 using AtlantisMarketplace.Domain.Repositories;
 using AtlantisMarketplace.Domain.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
@@ -86,7 +87,7 @@ public class AtlantisController : AtlantisControllerBase
             ofs, //Offset
             lmt //Limit
             );
-        List<Order> userOrders = new List<Order>();
+        var userOrders = new List<Order>();
         foreach (Order order in orders)
         {
             if (order.BuyerId == userId) //We only want to return orders for this user
@@ -95,7 +96,7 @@ public class AtlantisController : AtlantisControllerBase
             }
         }
 
-        if (userOrders.Count() == 0)
+        if (userOrders.Count == 0)
         {
             return NotFound();
         }
@@ -103,7 +104,7 @@ public class AtlantisController : AtlantisControllerBase
         return Ok(userOrders);
     }
 
-    [HttpPost("markAsDelivered/{orderId}")]
+    [HttpPost("orders/markAsDelivered/{orderId}")]
     public async Task<ActionResult<Order>> MarkOrderAsDelivered([FromRoute] string orderId)
     {
         var userId = GetLoggedUserId();
@@ -118,5 +119,26 @@ public class AtlantisController : AtlantisControllerBase
 
     }
 
+    [HttpPost("orders/create-order")]
+    public async Task<ActionResult<string>> GetOrder([FromBody] Order order)
+    {
+        var orderUrl = await _orderService.CreateOrder(order);
+
+        if (string.IsNullOrEmpty(orderUrl))
+            return BadRequest();
+
+        return Ok(orderUrl);
+    }
+
+    [HttpPost("orders/confirm/{paymentId}")]
+    public async Task<ActionResult<Order>> GetOrder([FromRoute] string paymentId)
+    {
+        var isSuccess = await _orderService.ConfirmOrder(paymentId);
+
+        if(!isSuccess)
+            return BadRequest();
+
+        return Ok();
+    }
     #endregion
 }
