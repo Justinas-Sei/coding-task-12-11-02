@@ -17,11 +17,11 @@ public class OrderBackgroundService : BackgroundJobService
 
     public override async void ExecuteAsync(object state)
     {
-        using (var scope = services.CreateScope())
-        {
-            var orderService = scope.ServiceProvider.GetRequiredService<OrderService>();
+        //using (var scope = services.CreateScope())
+        //{
+        //    var orderService = scope.ServiceProvider.GetRequiredService<OrderService>();
 
-            await orderService.CancelUnpaidOrders();
-        }
+        //    await orderService.CancelUnpaidOrders();
+        //}
     }
 }
